@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="QazaqStay — поиск и бронирование отелей, гостиниц и апартаментов Казахстана.">
+  <title>QazaqStay — жильё для путешествий по Казахстану</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="#" aria-label="QazaqStay — главная"><span class="brand-mark">Q</span><span>qazaq<span class="brand-light">stay</span></span></a>
+    <nav class="main-nav" aria-label="Основная навигация">
+      <a href="#catalog">Жильё</a><a href="#destinations">Направления</a><a href="#offers">Преимущества</a><a href="#footer">Контакты</a>
+    </nav>
+    <button class="bookings-link" id="myBookingsBtn"><span>Мои бронирования</span><b id="bookingCount">0</b></button>
+    <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню">☰</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-shade"></div>
+    <div class="container hero-content">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> ОТКРЫВАЙТЕ КАЗАХСТАН ПО-НОВОМУ</div>
+      <h1>Ваше путешествие.<br><em>Ваше место.</em></h1>
+      <p class="hero-copy">Находите особенные места для отдыха, впечатлений и новых открытий по всему Казахстану.</p>
+      <form class="search-panel" id="searchForm">
+        <label class="search-field city-field"><span class="field-icon">⌖</span><span class="field-content"><small>Куда направляетесь?</small><select id="searchCity"><option value="all">Все направления</option><option>Алматы</option><option>Астана</option><option>Шымкент</option><option>Актау</option><option>Бурабай</option><option>Туркестан</option><option>Караганда</option></select></span></label>
+        <label class="search-field"><span class="field-icon">▦</span><span class="field-content"><small>Заезд</small><input id="checkIn" type="date" aria-label="Дата заезда"></span></label>
+        <label class="search-field"><span class="field-icon">▦</span><span class="field-content"><small>Выезд</small><input id="checkOut" type="date" aria-label="Дата выезда"></span></label>
+        <label class="search-field guest-field"><span class="field-icon">♙</span><span class="field-content"><small>Гости</small><span class="guest-controls"><input id="adults" type="number" min="1" max="10" value="2" aria-label="Взрослые"> взрослых · <input id="children" type="number" min="0" max="10" value="0" aria-label="Дети"> детей</span></span></label>
+        <button class="search-button" type="submit">Найти варианты <span>↗</span></button>
+      </form>
+      <div class="hero-footnote"><span>✦</span> Подборка мест, в которые хочется возвращаться</div>
+    </div>
+    <div class="hero-index">01 <span>/</span> 07</div>
+  </section>
+
+  <section class="trust-strip" id="offers">
+    <div class="container trust-grid">
+      <div><span class="trust-icon">✧</span><span><b>Проверенные места</b><small>Подборка жилья по Казахстану</small></span></div>
+      <div><span class="trust-icon">⌁</span><span><b>Удобный поиск</b><small>Фильтры под ваши планы</small></span></div>
+      <div><span class="trust-icon">♡</span><span><b>Просто забронировать</b><small>Всего несколько шагов</small></span></div>
+    </div>
+  </section>
+
+  <section class="section destinations-section" id="destinations">
+    <div class="container">
+      <div class="section-heading">
+        <div><div class="eyebrow dark-eyebrow">ВДОХНОВЕНИЕ ДЛЯ ПОЕЗДКИ</div><h2>Куда отправимся?</h2></div>
+        <p>От горных пейзажей до древних городов —<br>выберите настроение своего путешествия.</p>
+      </div>
+      <div class="destination-grid" id="destinationGrid">
+        <button class="destination-card dest-almaty" data-city="Алматы"><span class="dest-label">ГОРОД У ГОР</span><strong>Алматы</strong><span class="dest-bottom">Смотреть варианты <b>↗</b></span></button>
+        <button class="destination-card dest-astana" data-city="Астана"><span class="dest-label">НОВАЯ АРХИТЕКТУРА</span><strong>Астана</strong><span class="dest-bottom">Смотреть варианты <b>↗</b></span></button>
+        <button class="destination-card dest-burabay" data-city="Бурабай"><span class="dest-label">ПРИРОДА И ПОКОЙ</span><strong>Бурабай</strong><span class="dest-bottom">Смотреть варианты <b>↗</b></span></button>
+        <button class="destination-card dest-aktau" data-city="Актау"><span class="dest-label">КАСПИЙСКОЕ МОРЕ</span><strong>Актау</strong><span class="dest-bottom">Смотреть варианты <b>↗</b></span></button>
+        <button class="destination-card dest-turkestan" data-city="Туркестан"><span class="dest-label">ИСТОРИЯ В КАЖДОМ ШАГЕ</span><strong>Туркестан</strong><span class="dest-bottom">Смотреть варианты <b>↗</b></span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section catalog-section" id="catalog">
+    <div class="container">
+      <div class="section-heading catalog-heading">
+        <div><div class="eyebrow dark-eyebrow">НАЙДИТЕ СВОЁ МЕСТО</div><h2>Варианты проживания</h2><p class="result-count" id="resultCount">Подбираем места для вашего путешествия</p></div>
+        <div class="sort-wrap"><label for="sortSelect">Сортировать</label><select id="sortSelect"><option value="recommended">По рекомендациям</option><option value="priceAsc">Сначала дешевле</option><option value="priceDesc">Сначала дороже</option><option value="ratingDesc">По рейтингу</option></select></div>
+      </div>
+      <div class="catalog-layout">
+        <aside class="filters">
+          <div class="filter-top"><h3>Фильтры</h3><button id="resetFilters">Сбросить</button></div>
+          <div class="filter-group"><h4>Город</h4><select id="filterCity"><option value="all">Все города</option><option>Алматы</option><option>Астана</option><option>Шымкент</option><option>Актау</option><option>Бурабай</option><option>Туркестан</option><option>Караганда</option></select></div>
+          <div class="filter-group"><h4>Тип жилья</h4>
+            <label class="check-row"><input type="checkbox" name="type" value="Отель"> <span>Отель</span></label>
+            <label class="check-row"><input type="checkbox" name="type" value="Гостиница"> <span>Гостиница</span></label>
+            <label class="check-row"><input type="checkbox" name="type" value="Хостел"> <span>Хостел</span></label>
+            <label class="check-row"><input type="checkbox" name="type" value="Апартаменты"> <span>Апартаменты / гостевой дом</span></label>
+          </div>
+          <div class="filter-group"><h4>Цена за ночь</h4>
+            <label class="check-row"><input type="radio" name="price" value="all" checked> <span>Любая цена</span></label>
+            <label class="check-row"><input type="radio" name="price" value="low"> <span>До 10 000 ₸</span></label>
+            <label class="check-row"><input type="radio" name="price" value="mid"> <span>10 000 – 30 000 ₸</span></label>
+            <label class="check-row"><input type="radio" name="price" value="high"> <span>От 30 000 ₸</span></label>
+          </div>
+          <div class="filter-group"><h4>Удобства</h4>
+            <label class="check-row"><input type="checkbox" name="amenity" value="wifi"> <span>Бесплатный Wi-Fi</span></label>
+            <label class="check-row"><input type="checkbox" name="amenity" value="breakfast"> <span>Завтрак включён</span></label>
+            <label class="check-row"><input type="checkbox" name="amenity" value="parking"> <span>Парковка</span></label>
+            <label class="check-row"><input type="checkbox" name="amenity" value="spa"> <span>Бассейн / СПА</span></label>
+          </div>
+        </aside>
+        <div class="listing-area">
+          <div class="mobile-filter-line"><button id="mobileFilterBtn">☷ Фильтры</button><span id="mobileResultCount"></span></div>
+          <div class="hotel-grid" id="hotelGrid"></div>
+          <div class="empty-state hidden" id="emptyState"><div>⌕</div><h3>Ничего не найдено</h3><p>Попробуйте изменить параметры поиска или сбросить фильтры.</p><button class="outline-button" id="emptyReset">Сбросить фильтры</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing-banner">
+    <div class="container closing-inner"><div><div class="eyebrow">ВАШ СЛЕДУЮЩИЙ МАРШРУТ НАЧИНАЕТСЯ ЗДЕСЬ</div><h2>Казахстан ближе,<br>чем кажется.</h2></div><a href="#catalog" class="light-button">Выбрать жильё <span>↗</span></a></div>
+  </section>
+</main>
+
+<footer id="footer"><div class="container footer-main">
+  <div class="footer-brand"><a class="brand brand-footer" href="#"><span class="brand-mark">Q</span><span>qazaq<span class="brand-light">stay</span></span></a><p>Место, с которого начинается<br>ваше путешествие по Казахстану.</p></div>
+  <div><h4>Навигация</h4><a href="#catalog">Все варианты жилья</a><a href="#destinations">Популярные направления</a><a href="#offers">Преимущества</a></div>
+  <div><h4>Помощь</h4><a href="mailto:hello@qazaqstay.kz">hello@qazaqstay.kz</a><a href="tel:+77000000000">+7 (700) 000-00-00</a><span>Ежедневно, 09:00–18:00</span></div>
+  <div><h4>О проекте</h4><p class="authors">Авторы: ФИО студентов<br>Группа: ______<br>Дисциплина: ИКТ<br>2026</p></div>
+</div><div class="container footer-bottom"><span>© 2026 QazaqStay. Учебный проект.</span><span>Создано с интересом к путешествиям ✦</span></div></footer>
+
+<div class="modal-backdrop hidden" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle"><div class="modal modal-wide"><button class="modal-close" data-close aria-label="Закрыть">×</button><div id="detailContent"></div></div></div>
+<div class="modal-backdrop hidden" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingTitle"><div class="modal booking-modal"><button class="modal-close" data-close aria-label="Закрыть">×</button><div class="eyebrow dark-eyebrow">ПОСЛЕДНИЙ ШАГ</div><h2 id="bookingTitle">Бронирование</h2><div id="bookingSummary" class="booking-summary"></div>
+<form id="bookingForm" class="booking-form">
+  <div class="form-two"><label>Имя и фамилия<input name="fullName" required minlength="3" placeholder="Например, Айдана Садыкова"></label><label>Номер телефона<input name="phone" type="tel" required placeholder="+7 (___) ___-__-__"></label></div>
+  <label>Email<input name="email" type="email" required placeholder="name@example.com"></label>
+  <label>Особые пожелания <span class="optional">(необязательно)</span><textarea name="wishes" rows="3" placeholder="Например, ранний заезд"></textarea></label>
+  <label class="consent"><input type="checkbox" required> <span>Подтверждаю корректность введённых данных</span></label>
+  <button class="search-button full-button" type="submit">Подтвердить бронирование <span>↗</span></button>
+  <p class="demo-note">Демонстрационный режим: форма не отправляет данные на сервер и не совершает реальное бронирование.</p>
+</form></div></div>
+<div class="modal-backdrop hidden" id="confirmationModal" role="dialog" aria-modal="true"><div class="modal confirmation-modal"><button class="modal-close" data-close aria-label="Закрыть">×</button><div class="success-mark">✓</div><div class="eyebrow dark-eyebrow">ГОТОВО</div><h2>Бронирование создано!</h2><p id="confirmationText"></p><button class="search-button full-button" id="confirmationDone">Отлично <span>↗</span></button><p class="demo-note">Это учебная демонстрация. Подтверждение и ваучер не отправляются по email.</p></div></div>
+<div class="modal-backdrop hidden" id="myBookingsModal" role="dialog" aria-modal="true" aria-labelledby="myBookingsTitle"><div class="modal booking-list-modal"><button class="modal-close" data-close aria-label="Закрыть">×</button><div class="eyebrow dark-eyebrow">ВАШИ ПОЕЗДКИ</div><h2 id="myBookingsTitle">Мои бронирования</h2><div id="myBookingsList"></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
